@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% load humanize %}
+
+
+{% block slider %}
+
+<section class="basket">
+    <div class="basket__text">
+        <h1 class="basket__title">Ваша корзина</h1>
+        <span class="basket__count"><span>{{ cart_total_products }}</span> предмета</span>
+    </div>
+    <div class="basket__items">
+        {% for item in cart_products %}
+        <div class="basket__item">
+            <a href="#!" class="basket__item-img">
+                <img src="{{ item.product.get_photo }}" alt="product">
+            </a>
+            <div class="basket__item-content">
+                <div class="basket__item-text">
+                    <h2 class="basket__item-title">{{ item.product.title }}</h2>
+                    <p class="basket__item-price">
+                                        {% if item.product.discount %}
+                                        <span class="discount">
+                                            <i class="far fa-badge-percent"></i>
+                                            -{{ item.product.discount }}%
+                                        </span>
+
+                        <span class="old__price"><span>{{ item.get_old_total_price|intcomma }}</span>₽</span>
+                        {% endif %}
+                        <span class="price"><span class="total_price">{{ item.get_total_price|intcomma }}</span>₽</span>
+
+                    </p>
+                </div>
+                <div class="basket__options">
+                    <p class="basket__options-color">
+                        Цвет:
+                        <span class="color__name">{{ item.product.color_name }}</span>
+                        <span class="color__block" style="background: {{ item.product.color_code }}; border: 1px solid grey"></span>
+                    </p>
+                    <p class="basket__options-count">
+                        Количество: <span>
+                        <a role="button" class="del_count action_basket"
+                           data-product-action="delete" data-product-slug="{{ item.product.slug }}">-</a>
+
+                         <span class="count-value" data-max="{{ item.product.quantity }}">{{ item.quantity }}</span>
+                        <a role="button" class="add_count action_basket"
+                           data-product-action="add" data-product-slug="{{ item.product.slug }}">+</a>
+                    </span>
+                    </p>
+                    <p class="basket__options-size">
+                        Размер(Ш×Д×В): <span>{{ item.product.width }} СМ × {{ item.product.length }} СМ × {{ item.product.height }} СМ</span>
+                    </p>
+                </div>
+            </div>
+            <a role="button" class="basket__delete action_basket"
+               data-product-action="clear" data-product-slug="{{ item.product.slug }}">
+                <i class="fas fa-times"></i>
+            </a>
+        </div>
+        {% endfor %}
+
+    </div>
+    {% if cart_products %}
+    <div class="products__form">
+        <span>Итоговая стоимость:<span class="products__form-price">{{ cart_total_price|intcomma }}₽</span> </span>
+        <a href="{% url 'checkout' %}" class="btn products__form-btn">Оформить заказ</a>
+    </div>
+    {% endif %}
+
+</section>
+
+{% endblock slider %}
+
+
+
+
+
+

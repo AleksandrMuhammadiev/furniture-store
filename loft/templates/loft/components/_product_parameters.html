@@ -1,0 +1,74 @@
+{% load static %}
+{% load loft_tags %}
+{% same_products product.category product.model_product as items %}
+{% if request.user.is_authenticated %}
+{% get_favorites request.user as favs %}
+{% endif %}
+<div class="product__slider-parameters">
+
+    <div class="product__raiting">
+        <div class="product__raiting-body">
+            <div class="product__raiting-active"></div>
+            <div class="product__raiting-items">
+                <input type="radio" name="raiting" value="1" class="product__raiting-links">
+                <input type="radio" name="raiting" value="2" class="product__raiting-links">
+                <input type="radio" name="raiting" value="3" class="product__raiting-links">
+                <input type="radio" name="raiting" value="4" class="product__raiting-links">
+                <input type="radio" name="raiting" value="5" class="product__raiting-links">
+            </div>
+        </div>
+        <div class="product__raiting-value">3.4</div>
+    </div>
+
+
+    <h1 class="product__title">{{ product.title }}</h1>
+    <span class="product__categories">{{ product.category.title }}</span>
+    <div class="product__links">
+        <h2 class="product__links-price"><span>{{ product.price }}</span> ₽</h2>
+        <a href="#!" class="product__links-buy">Купить</a>
+        <a role="button" data-product-id="{{ product.id }}"
+           class="products__item-heart product__links-add add_favourite  {% if product in favs %}active{% endif %}">
+            <span>Добавить в желаемое</span></a>
+    </div>
+    <ul class="paremeters__list">
+        <li class="paremetes__list-item">
+            <h3 class="paremeters__list-title">Цвет</h3>
+            <a href="#!" class="paremeters__list-btn">
+                <div class="paremeters__color" style="background: {{ product.color_code }}"></div>
+                <img src="{% static 'loft/assets/icons/arrow-black.svg' %}" alt="arrow-down">
+            </a>
+            <div class="list__drop">
+                {% for item in items %}
+                <a href="{{ item.get_absolute_url }}" class="color_square" style="background: {{ item.color_code }}">
+
+                </a>
+                {% endfor %}
+
+            </div>
+        </li>
+        <li class="paremetes__list-item">
+            <h3 class="paremeters__list-title">Количество</h3>
+            <a href="#!" class="paremeters__list-btn">
+                <div class="paremeters__count"><span>{{ product.quantity }}</span></div>
+
+            </a>
+
+
+        </li>
+        <li class="paremetes__list-item">
+            <h3 class="paremeters__list-title">Размер (Д × Ш × В)</h3>
+            <a href="#!" class="paremeters__list-btn">
+                <div class="paremeters__size">{{ product.length }} СМ × {{ product.width }} СМ × {{ product.height }} СМ</div>
+            </a>
+
+        </li>
+    </ul>
+
+    <p class="product__descr">
+        <span class="product__descr-title">Описание</span>
+        {{ product.description }}
+    </p>
+</div>
+
+
+

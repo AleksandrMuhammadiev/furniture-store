@@ -1,0 +1,28 @@
+{% load static %}
+{% load loft_tags %}
+
+<ul class="nav__list _categories">
+    <li>
+        <h2 class="nav__title nav__title-categories">Категории</h2>
+    </li>
+    {% get_categories as categories %}
+    {% for category in categories %}
+    <li>
+        <a href="#!" class="nav__list-links">
+            <img src="{{ category.get_icon }}" alt="icons">{{ category.title }}
+        </a>
+    </li>
+    {% endfor %}
+
+    <li>
+        <a href="{% url 'sales' %}" class="nav__list-links">
+            <img src="{% static 'loft/assets/icons/nav_menu/Vector.svg' %}" alt="icons">
+            Акция
+        </a>
+    </li>
+
+
+</ul>
+
+
+

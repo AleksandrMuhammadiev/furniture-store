@@ -1,0 +1,64 @@
+{% load static %}
+{% load loft_tags %}
+
+<div class="products_filter">
+                <div class="container">
+                    <div class="row justify-content-around">
+
+
+                        <div class="dropdown pt-2 pt-lx-0">
+                            <button class="products_filter-dropdown dropdown-toggle rounded" type="button" id="dropdownColor" data-bs-toggle="dropdown" aria-expanded="false">
+                                {% if query.cat %}{{ query.cat }}{% else %}Категория{% endif %}
+                            </button>
+                            <ul class="dropdown-menu" aria-labelledby="dropdownColor">
+                                <li><a class="dropdown-item" href="?{% query_params cat=None page=1 %}">-------------</a></li>
+                                {% for cat in subcategories %}
+                                <li><a class="dropdown-item" href="?{% query_params cat=cat.title  page=1 %}">{{ cat.title }}</a></li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+
+                        {% if request.GET.cat %}
+                        <div class="dropdown pt-2 pt-lx-0">
+                            <button class="products_filter-dropdown dropdown-toggle rounded" type="button" id="dropdownStrapType" data-bs-toggle="dropdown" aria-expanded="false">
+                                 {% if query.color %}{{ query.color }}{% else %}Модель{% endif %}
+                            </button>
+                            <ul class="dropdown-menu" aria-labelledby="dropdownStrapType">
+                                <li><a class="dropdown-item" href="?{% query_params  model_p=None page=1 %}">---------------</a></li>
+                                {% for model_p in model_products %}
+                                <li><a class="dropdown-item" href="?{% query_params  model_p=model_p page=1 %}">{{ model_p }}</a></li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        {% endif %}
+
+                        <div class="dropdown pt-2 pt-lx-0">
+                            <button class="products_filter-dropdown dropdown-toggle rounded" type="button" id="dropdownSort" data-bs-toggle="dropdown" aria-expanded="false">
+                                 {% if query.from %}{{ query.from }}{% else %}Цена от{% endif %}
+                            </button>
+                            <ul class="dropdown-menu" aria-labelledby="dropdownSort">
+                                <li><a class="dropdown-item" href="?{% query_params  from=None page=1 %}">---------------</a></li>
+                                {% for price in prices %}
+                                <li><a class="dropdown-item" href="?{% query_params  from=price page=1 %}">{{ price }}</a></li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+
+                        <div class="dropdown pt-2 pt-lx-0">
+                            <button class="products_filter-dropdown dropdown-toggle rounded" type="button" id="dropdownWatchType" data-bs-toggle="dropdown" aria-expanded="false">
+                                {% if query.to %}{{ query.to }}{% else %}Цена до{% endif %}
+                            </button>
+                            <ul class="dropdown-menu" aria-labelledby="dropdownWatchType">
+                                <li><a class="dropdown-item" href="?{% query_params  to=None  page=1 %}">---------------</a></li>
+                                {% for price in prices %}
+                                <li><a class="dropdown-item" href="?{% query_params  to=price  page=1 %}">{{ price }}</a></li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
+
